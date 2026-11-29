@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% block title %}Accueil | LSR TECHNOLOGY{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><i></i> L'AVENIR SCIENTIFIQUE COMMENCE ICI</div>
+    <h1>Penser. Innover.<br><span>Exceller.</span></h1>
+    <p>Une vitrine numérique pour apprendre, partager les savoirs et faire rayonner la culture scientifique du Lycée Scientifique Régional de Fada N'Gourma.</p>
+    <div class="hero-actions"><a class="button primary" href="{{ url_for('login') }}">Accéder à mon espace ↗</a><a class="button ghost" href="{{ url_for('lab') }}">Explorer les sciences</a></div>
+  </div>
+  <div class="orbital"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="core">LSR<small>360°</small></div><span class="float-tag tag-a">SCIENCE</span><span class="float-tag tag-b">FUTURE</span><span class="float-tag tag-c">EXCELLENCE</span></div>
+</section>
+<div class="motto-strip"><span>01 / DISCIPLINE</span><span>02 / TRAVAIL</span><span>03 / EXCELLENCE</span></div>
+<section class="section">
+  <div class="section-heading"><div><div class="eyebrow">LA PLATEFORME</div><h2>Un campus connecté,<br><span>un savoir sans frontières.</span></h2></div><p>Un espace numérique pensé pour toute la communauté scolaire.</p></div>
+  <div class="feature-grid">
+    <article class="feature"><b>◈</b><h3>Espace communautaire</h3><p>Un point de rencontre numérique pour élèves, enseignants, parents et administration.</p></article>
+    <article class="feature"><b>⌘</b><h3>Culture scientifique</h3><p>Des ressources et des pistes pour explorer les mathématiques, les sciences et le numérique.</p></article>
+    <article class="feature"><b>✦</b><h3>Réussite collective</h3><p>Des actualités, des projets et des initiatives qui valorisent le travail et l'excellence.</p></article>
+  </div>
+</section>
+<section class="section news-preview">
+  <div class="section-heading"><div><div class="eyebrow">RESTER INFORMÉ</div><h2>Dernières actualités</h2></div><a class="text-link" href="{{ url_for('news') }}">Toutes les actualités ↗</a></div>
+  <div class="news-grid">
+  {% for item in announcements %}
+    <article class="news-card"><small>{{ item.created_at }} · {{ item.full_name }}</small><h3>{{ item.title }}</h3><p>{{ item.body }}</p></article>
+  {% else %}<article class="news-card"><small>BIENTÔT</small><h3>Les actualités du lycée apparaîtront ici.</h3><p>Les annonces seront publiées par les comptes autorisés.</p></article>{% endfor %}
+  </div>
+</section>
+{% endblock %}

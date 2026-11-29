@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Mon espace | LSR TECHNOLOGY{% endblock %}
+{% block content %}<section class="page-head"><div class="eyebrow">ESPACE PERSONNEL · {{ roles[session.role] }}</div><h1>Bienvenue, <span>{{ session.full_name }}</span>.</h1><p class="muted">Ton espace numérique LSR TECHNOLOGY.</p></section>
+<div class="stats-grid"><div class="stat"><small>MEMBRES INSCRITS</small><strong>{{ counts.users }}</strong></div><div class="stat"><small>ACTUALITÉS</small><strong>{{ counts.announcements }}</strong></div><div class="stat"><small>TRAVAUX PUBLIÉS</small><strong>{{ counts.tasks }}</strong></div></div>
+<div class="dashboard-grid"><section class="panel"><div class="panel-title"><h2>Actualités récentes</h2><a href="{{ url_for('news') }}">Voir tout ↗</a></div>{% for a in announcements %}<div class="list-item"><b>{{ a.title }}</b><p>{{ a.body }}</p><small>{{ a.created_at }} · {{ a.full_name }}</small></div>{% else %}<p class="muted">Aucune actualité pour le moment.</p>{% endfor %}</section>
+<section class="panel"><div class="panel-title"><h2>Travaux & devoirs</h2><a href="{{ url_for('work') }}">Ouvrir ↗</a></div>{% for t in tasks %}<div class="list-item"><b>{{ t.title }}</b><p>{{ t.details }}</p><small>Échéance : {{ t.due_date or 'Non précisée' }}</small></div>{% else %}<p class="muted">Aucun travail publié.</p>{% endfor %}</section></div>
+{% if session.role == 'admin' %}<a class="button primary" href="{{ url_for('accounts') }}">Gérer les comptes ↗</a>{% endif %}
+{% endblock %}

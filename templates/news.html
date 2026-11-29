@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Actualités | LSR TECHNOLOGY{% endblock %}
+{% block content %}<section class="page-head"><div class="eyebrow">LA VIE DU LYCÉE</div><h1>Actualités <span>& annonces.</span></h1><p class="muted">Les informations et initiatives de la communauté scolaire.</p></section>
+{% if session.get('role') in ['admin','teacher'] %}<form method="post" class="panel publish-form"><h2>Publier une actualité</h2><input name="title" placeholder="Titre" required><textarea name="body" placeholder="Contenu de l'annonce" rows="4" required></textarea><button class="button primary">Publier</button></form>{% endif %}
+<div class="news-grid">{% for a in announcements %}<article class="news-card"><small>{{ a.created_at }} · {{ a.full_name }}</small><h3>{{ a.title }}</h3><p>{{ a.body }}</p></article>{% else %}<p class="muted">Aucune actualité publiée.</p>{% endfor %}</div>{% endblock %}
