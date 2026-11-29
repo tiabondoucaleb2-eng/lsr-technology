@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Travaux | LSR TECHNOLOGY{% endblock %}
+{% block content %}<section class="page-head"><div class="eyebrow">APPRENDRE & PROGRESSER</div><h1>Travaux <span>scolaires.</span></h1></section>
+{% if session.role in ['admin','teacher'] %}<form method="post" class="panel publish-form"><h2>Ajouter un travail</h2><input name="title" placeholder="Titre du devoir" required><textarea name="details" placeholder="Consignes et détails" rows="3"></textarea><label>Date limite<input name="due_date" type="date"></label><button class="button primary">Ajouter</button></form>{% endif %}
+<div class="news-grid">{% for t in tasks %}<article class="news-card"><small>Publié par {{ t.full_name }} · Échéance : {{ t.due_date or 'Non précisée' }}</small><h3>{{ t.title }}</h3><p>{{ t.details }}</p></article>{% else %}<p class="muted">Aucun travail publié.</p>{% endfor %}</div>{% endblock %}
